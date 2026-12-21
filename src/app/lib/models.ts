@@ -228,4 +228,13 @@ export const modelPricing: ModelPricing[] = [
     source: "https://api-docs.deepseek.com/quick_start/pricing/",
     verifiedDate: "2026-12-19",
   },
+  {
+    id: "groq-gpt-oss-120b",
+    provider: "Groq",
+    model: "GPT-OSS 120B (Groq)",
+    inputPerMillion: 0.33,
+    outputPerMillion: 0.71,
+    source: "https://console.groq.com/docs/models",
+    verifiedDate: "2026-12-21",
+  },
 ];
