@@ -465,6 +465,8 @@ export default function Home() {
                               Monthly savings: $
                               {recommendation.monthlySavings.toFixed(2)}
                             </p>
+                            <p className="mt-2 text-xs text-gray-300">{recommendation.reason}</p>
+                            <p className="mt-1 text-xs text-amber-200">Trade-off: {recommendation.tradeoff}</p>
                           </div>
                         ))}
                       </div>
@@ -578,6 +580,23 @@ export default function Home() {
                         <p>Caching savings: ${combined.cachingSavings.toFixed(2)}</p>
                         <p>Batch savings: ${combined.batchSavings.toFixed(2)}</p>
                       </div>
+                      {combined.totalSavings > 0 && (
+                        <div className="mt-4 space-y-3" aria-label="Savings contribution chart">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Savings contribution (monthly)</p>
+                          {[
+                            { label: "Model change", value: combined.modelDowngradeSavings },
+                            { label: "Prompt caching", value: combined.cachingSavings },
+                            { label: "Batch processing", value: combined.batchSavings },
+                          ].map((item) => (
+                            <div key={item.label}>
+                              <div className="mb-1 flex justify-between text-xs text-gray-300"><span>{item.label}</span><span>${item.value.toFixed(2)}</span></div>
+                              <div className="h-2 overflow-hidden rounded-full bg-gray-700">
+                                <div className="h-full rounded-full bg-emerald-400" style={{ width: String(Math.max(0, item.value / combined.totalSavings * 100)) + "%" }} />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
 
                       <p className="mt-3 text-sm text-gray-600">
                         Selected model: {combined.selectedProvider} — {combined.selectedModel}
