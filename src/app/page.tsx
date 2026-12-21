@@ -102,7 +102,7 @@ export default function Home() {
   function exportWorkloadsCsv() {
     const headers = ["Provider", "Model", "Requests/month", "Input tokens/request", "Output tokens/request", "Task", "Quality", "Repeated prefix share", "Batch eligible share"];
     const rows = workloads.map((w) => [w.provider, w.model, w.requests, w.inputTokens, w.outputTokens, w.task, w.quality, w.repeatedPrefixShare, w.batchEligibleShare]);
-    const csv = [headers, ...rows].map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\\n");
+    const csv = [headers, ...rows].map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
