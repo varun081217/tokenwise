@@ -30,6 +30,8 @@ type Workload = {
 export default function Home() {
   const [workloads, setWorkloads] = useState<Workload[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [capacityDiscountEnabled, setCapacityDiscountEnabled] = useState(false);
+  const [routingShare, setRoutingShare] = useState(70);
 
   useEffect(() => {
     const savedWorkloads = localStorage.getItem("tokenwise-workloads");
@@ -94,6 +96,20 @@ export default function Home() {
     },
     { inputCost: 0, outputCost: 0, totalCost: 0 }
   );
+
+  const discountedMonthlyCost = totalWorkloadCost.totalCost * (capacityDiscountEnabled ? 0.8 : 1);
+
+  function exportWorkloadsCsv() {
+    const headers = ["Provider", "Model", "Requests/month", "Input tokens/request", "Output tokens/request", "Task", "Quality", "Repeated prefix share", "Batch eligible share"];
+    const rows = workloads.map((w) => [w.provider, w.model, w.requests, w.inputTokens, w.outputTokens, w.task, w.quality, w.repeatedPrefixShare, w.batchEligibleShare]);
+    const csv = [headers, ...rows].map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "tokenwise-workloads.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   function addWorkload() {
     const newWorkload: Workload = {
@@ -272,7 +288,7 @@ export default function Home() {
               ${totalWorkloadCost.totalCost.toFixed(2)}
             </p>
 
-            <div className="mt-4 space-y-2 text-sm text-gray-400">
+            <label className="mt-4 flex items-center gap-2 text-sm text-gray-300">\n              <input type="checkbox" checked={capacityDiscountEnabled} onChange={(e) => setCapacityDiscountEnabled(e.target.checked)} />\n              Apply Meterline committed-capacity scenario (20% discount)\n            </label>\n            <p className="mt-2 text-sm text-emerald-300">Estimated cost with capacity scenario: ${discountedMonthlyCost.toFixed(2)}</p>\n            <p className="mt-1 text-xs text-gray-500">Illustrative scenario only; assumes the full workload qualifies for the committed-capacity discount.</p>\n            <div className="mt-4 space-y-2 text-sm text-gray-400">
               <p>
                 Total input cost: ${totalWorkloadCost.inputCost.toFixed(2)}
               </p>
@@ -286,7 +302,7 @@ export default function Home() {
           </div>
         )}
 
-        <section className="mt-12">
+        <div className="mt-6 flex flex-wrap items-center gap-3">\n          <button onClick={exportWorkloadsCsv} disabled={workloads.length === 0} className="rounded-lg border border-emerald-500/50 px-4 py-2 text-sm text-emerald-300 disabled:opacity-40">Export workloads CSV</button>\n          <label className="flex items-center gap-3 text-sm text-gray-300">\n            Routing share: {routingShare}%\n            <input type="range" min="0" max="100" step="5" value={routingShare} onChange={(e) => setRoutingShare(Number(e.target.value))} />\n          </label>\n        </div>\n\n        <section className="mt-12">
           <h2 className="text-2xl font-bold">
             Your Workloads ({workloads.length})
           </h2>
@@ -325,7 +341,7 @@ export default function Home() {
                   )
                 : null;
 
-              const routing = calculateRoutingSavings(workload, 0.7);
+              const routing = calculateRoutingSavings(workload, routingShare / 100);
               const combined = calculateCombinedOptimization(workload);
 
               return (
