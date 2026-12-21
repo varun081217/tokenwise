@@ -288,7 +288,13 @@ export default function Home() {
               ${totalWorkloadCost.totalCost.toFixed(2)}
             </p>
 
-            <label className="mt-4 flex items-center gap-2 text-sm text-gray-300">\n              <input type="checkbox" checked={capacityDiscountEnabled} onChange={(e) => setCapacityDiscountEnabled(e.target.checked)} />\n              Apply Meterline committed-capacity scenario (20% discount)\n            </label>\n            <p className="mt-2 text-sm text-emerald-300">Estimated cost with capacity scenario: ${discountedMonthlyCost.toFixed(2)}</p>\n            <p className="mt-1 text-xs text-gray-500">Illustrative scenario only; assumes the full workload qualifies for the committed-capacity discount.</p>\n            <div className="mt-4 space-y-2 text-sm text-gray-400">
+            <label className="mt-4 flex items-center gap-2 text-sm text-gray-300">
+              <input type="checkbox" checked={capacityDiscountEnabled} onChange={(e) => setCapacityDiscountEnabled(e.target.checked)} />
+              Apply Meterline committed-capacity scenario (20% discount)
+            </label>
+            <p className="mt-2 text-sm text-emerald-300">Estimated cost with capacity scenario: ${discountedMonthlyCost.toFixed(2)}</p>
+            <p className="mt-1 text-xs text-gray-500">Illustrative scenario only; assumes the full workload qualifies for the committed-capacity discount.</p>
+            <div className="mt-4 space-y-2 text-sm text-gray-400">
               <p>
                 Total input cost: ${totalWorkloadCost.inputCost.toFixed(2)}
               </p>
@@ -302,7 +308,13 @@ export default function Home() {
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center gap-3">\n          <button onClick={exportWorkloadsCsv} disabled={workloads.length === 0} className="rounded-lg border border-emerald-500/50 px-4 py-2 text-sm text-emerald-300 disabled:opacity-40">Export workloads CSV</button>\n          <label className="flex items-center gap-3 text-sm text-gray-300">\n            Routing share: {routingShare}%\n            <input type="range" min="0" max="100" step="5" value={routingShare} onChange={(e) => setRoutingShare(Number(e.target.value))} />\n          </label>\n        </div>\n\n        <section className="mt-12">
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button onClick={exportWorkloadsCsv} disabled={workloads.length === 0} className="rounded-lg border border-emerald-500/50 px-4 py-2 text-sm text-emerald-300 disabled:opacity-40">Export workloads CSV</button>
+          <label className="flex items-center gap-3 text-sm text-gray-300">
+            Routing share: {routingShare}%
+            <input type="range" min="0" max="100" step="5" value={routingShare} onChange={(e) => setRoutingShare(Number(e.target.value))} />
+          </label>
+        </div>\n\n        <section className="mt-12">
           <h2 className="text-2xl font-bold">
             Your Workloads ({workloads.length})
           </h2>
