@@ -81,8 +81,8 @@ export default function Home() {
           outputPerMillion: model.outputPerMillion,
           cachedInputPerMillion: model.cachedInputPerMillion,
         },
-        workload.repeatedPrefixShare,
-        workload.batchEligibleShare
+        0,
+        0
       );
 
       return {
@@ -264,7 +264,7 @@ export default function Home() {
         {workloads.length > 0 && (
           <div className="mt-8 rounded-2xl border border-emerald-500/30 bg-[#131D30] p-6">
             <h2 className="text-xl font-bold text-emerald-400">
-              Total Estimated Monthly Cost
+              Current Monthly Spend (Before Optimization)
             </h2>
 
             <p className="mt-3 text-3xl font-bold">
