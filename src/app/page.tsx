@@ -32,15 +32,34 @@ export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [capacityDiscountEnabled, setCapacityDiscountEnabled] = useState(false);
   const [routingShare, setRoutingShare] = useState(70);
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [storageWarning, setStorageWarning] = useState("");
 
   useEffect(() => {
-    const savedWorkloads = localStorage.getItem("tokenwise-workloads");
-
-    if (savedWorkloads) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setWorkloads(JSON.parse(savedWorkloads));
+    try {
+      const savedWorkloads = localStorage.getItem("tokenwise-workloads");
+      if (savedWorkloads) {
+        const parsed: unknown = JSON.parse(savedWorkloads);
+        if (Array.isArray(parsed)) {
+          const valid = parsed.every((item) =>
+            item && typeof item === "object" &&
+            Number.isFinite(item.id) && typeof item.provider === "string" &&
+            typeof item.model === "string" && Number.isFinite(item.requests) &&
+            Number.isFinite(item.inputTokens) && Number.isFinite(item.outputTokens)
+          );
+          if (valid) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
+            setWorkloads(parsed as Workload[]);
+          } else {
+            localStorage.removeItem("tokenwise-workloads");
+            setStorageWarning("Saved workload data was invalid and has been cleared. Add your workloads again.");
+          }
+        }
+      }
+    } catch {
+      localStorage.removeItem("tokenwise-workloads");
+      setStorageWarning("Saved workload data could not be read and has been cleared. Add your workloads again.");
     }
-
     setIsLoaded(true);
   }, []);
 
@@ -112,12 +131,40 @@ export default function Home() {
   }
 
   function addWorkload() {
-    const newWorkload: Workload = {
-      id: Date.now(),
-      ...form,
-    };
+    const values = [form.requests, form.inputTokens, form.outputTokens, form.repeatedPrefixShare, form.batchEligibleShare];
+    if (values.some((value) => !Number.isFinite(value)) || form.requests <= 0 ||
+      form.inputTokens < 0 || form.outputTokens < 0 ||
+      form.repeatedPrefixShare < 0 || form.repeatedPrefixShare > 1 ||
+      form.batchEligibleShare < 0 || form.batchEligibleShare > 1) {
+      window.alert("Enter valid values: requests above 0, tokens not negative, and percentages between 0 and 100.");
+      return;
+    }
+    if (editingId !== null) {
+      setWorkloads(workloads.map((item) => item.id === editingId ? { ...item, ...form } : item));
+      setEditingId(null);
+      return;
+    }
+    setWorkloads([...workloads, { id: Date.now(), ...form }]);
+  }
 
-    setWorkloads([...workloads, newWorkload]);
+  function editWorkload(workload: Workload) {
+    setForm({
+      provider: workload.provider, model: workload.model, requests: workload.requests,
+      inputTokens: workload.inputTokens, outputTokens: workload.outputTokens,
+      task: workload.task, quality: workload.quality,
+      repeatedPrefixShare: workload.repeatedPrefixShare, batchEligibleShare: workload.batchEligibleShare,
+    });
+    setEditingId(workload.id);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setForm({
+      provider: "OpenAI", model: "GPT-4.1", requests: 10000, inputTokens: 1000,
+      outputTokens: 500, task: "Chat", quality: "Good enough is fine",
+      repeatedPrefixShare: 0, batchEligibleShare: 0,
+    });
   }
 
   function updateForm(field: string, value: string | number) {
@@ -139,6 +186,7 @@ export default function Home() {
         <p className="mt-2 text-gray-400">
           Tell us how you are currently using AI APIs.
         </p>
+        {storageWarning && <p role="alert" className="mt-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-amber-200">{storageWarning}</p>}
 
         <div className="mt-8 grid gap-5 rounded-2xl border border-gray-800 bg-[#131D30] p-7 md:grid-cols-2">
 
@@ -274,8 +322,9 @@ export default function Home() {
             onClick={addWorkload}
             className="rounded-lg bg-emerald-500 p-3 font-bold hover:bg-emerald-600 md:col-span-2"
           >
-            + Add Workload
+            {editingId !== null ? "Save Workload Changes" : "+ Add Workload"}
           </button>
+          {editingId !== null && <button type="button" onClick={cancelEdit} className="rounded-lg border border-gray-600 p-3 md:col-span-2">Cancel editing</button>}
         </div>
 
         {workloads.length > 0 && (
@@ -314,7 +363,9 @@ export default function Home() {
             Routing share: {routingShare}%
             <input type="range" min="0" max="100" step="5" value={routingShare} onChange={(e) => setRoutingShare(Number(e.target.value))} />
           </label>
-        </div>\n\n        <section className="mt-12">
+        </div>
+
+        <section className="mt-12">
           <h2 className="text-2xl font-bold">
             Your Workloads ({workloads.length})
           </h2>
@@ -534,6 +585,10 @@ export default function Home() {
                     </div>
                   )}
 
+                  <div className="mt-4 flex flex-wrap gap-2">
+                  <button onClick={() => editWorkload(workload)} className="rounded-lg border border-emerald-500/50 px-4 py-2 text-sm text-emerald-300 hover:bg-emerald-500/10">
+                    Edit workload
+                  </button>
                   <button
                     onClick={() =>
                       setWorkloads(workloads.filter((w) => w.id !== workload.id))
@@ -542,6 +597,7 @@ export default function Home() {
                   >
                     Remove workload
                   </button>
+                  </div>
                 </div>
               );
             })}
