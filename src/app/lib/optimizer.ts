@@ -25,6 +25,8 @@ export type ModelRecommendation = {
   currentCost: number;
   recommendedCost: number;
   monthlySavings: number;
+  reason: string;
+  tradeoff: string;
 };
 
 const tierRank: Record<ModelTier, number> = {
@@ -126,6 +128,8 @@ export function recommendModels(
         currentCost,
         recommendedCost: cost,
         monthlySavings: currentCost - cost,
+        reason: `Meets the selected ${minimumTier} quality floor and has a lower estimated monthly token cost.`,
+        tradeoff: "Provider quality, latency, and feature behavior can differ; validate with representative prompts before switching.",
       };
     })
     .filter((item) => item.monthlySavings > 0)
