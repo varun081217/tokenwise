@@ -50,3 +50,14 @@ No production deployment URL is verified in this README. Add the actual deployed
 
 ## Important limitations
 This is an MVP prototype, not a production-ready cost advisor. The pricing catalogue and model identifiers need official-source verification; model quality tiers are provisional; AI natural-language intake, server-side storage, email delivery, rate limiting, public shareable reports, dynamic Open Graph images, and customer interviews are not implemented. Savings are estimates, not guarantees.
+
+## Screenshots
+
+### Workload Input
+![Workload Input](./screenshots/01-workload-input.png)
+
+### Optimization Results
+![Optimization Results](./screenshots/02-optimization-results.png)
+
+### Combined Optimization
+![Combined Optimization](./screenshots/03-combined-optimization.png)
