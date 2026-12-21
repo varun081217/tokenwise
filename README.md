@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenWise — LLM Cost Optimizer
 
-## Getting Started
+TokenWise is a prototype for developers and engineering teams who want to estimate monthly LLM API spend across multiple workloads. It compares model alternatives and estimates savings from model selection, prompt caching, batch processing, and a separate smart-routing scenario.
 
-First, run the development server:
+## Current capabilities
+- Add multiple workloads with provider, model, request volume, token volume, task, quality preference, and optimization shares.
+- Persist workload entries in browser localStorage.
+- Estimate token costs using the local model catalogue.
+- Compare cheaper eligible model alternatives.
+- Show cache and batch savings separately, with a separate routing scenario.
+- Calculate combined model-change, caching, and batch optimization estimates.
+- Run deterministic unit tests for cost and optimizer logic.
+
+## Run locally
+Requirements: Node.js 22 or newer and npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation
+```bash
+npx tsc --noEmit
+npx vitest run
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
+No environment variables are required by the current client-side prototype. No LLM provider key, database, or email provider is currently configured.
 
-## Learn More
+## Architecture and decisions
+See [ARCHITECTURE.md](./ARCHITECTURE.md), [MODEL_TIERS.md](./MODEL_TIERS.md), [PRICING_SOURCES.md](./PRICING_SOURCES.md), and [TESTS.md](./TESTS.md).
 
-To learn more about Next.js, take a look at the following resources:
+Key decisions:
+1. Use deterministic TypeScript for pricing arithmetic and optimization calculations.
+2. Keep cost logic separate from the React page.
+3. Store draft workloads locally to avoid requiring account creation.
+4. Treat routing as a separate scenario rather than adding its savings to caching/batch.
+5. Mark quality tiers and catalogue prices as requiring independent evidence verification.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Screenshots and demo
+Add at least three screenshots and a short demo recording before final hand-in. No verified screenshot or demo asset is currently committed in this repository.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
+No production deployment URL is verified in this README. Add the actual deployed URL after confirming it loads in an incognito browser.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Important limitations
+This is an MVP prototype, not a production-ready cost advisor. The pricing catalogue and model identifiers need official-source verification; model quality tiers are provisional; AI natural-language intake, server-side storage, email delivery, rate limiting, public shareable reports, dynamic Open Graph images, and customer interviews are not implemented. Savings are estimates, not guarantees.
