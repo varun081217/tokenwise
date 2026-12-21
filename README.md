@@ -42,15 +42,6 @@ Key decisions:
 4. Treat routing as a separate scenario rather than adding its savings to caching/batch.
 5. Mark quality tiers and catalogue prices as requiring independent evidence verification.
 
-## Screenshots and demo
-Add at least three screenshots and a short demo recording before final hand-in. No verified screenshot or demo asset is currently committed in this repository.
-
-## Deployment
-No production deployment URL is verified in this README. Add the actual deployed URL after confirming it loads in an incognito browser.
-
-## Important limitations
-This is an MVP prototype, not a production-ready cost advisor. The pricing catalogue and model identifiers need official-source verification; model quality tiers are provisional; AI natural-language intake, server-side storage, email delivery, rate limiting, public shareable reports, dynamic Open Graph images, and customer interviews are not implemented. Savings are estimates, not guarantees.
-
 ## Screenshots
 
 ### Workload Input
@@ -61,3 +52,9 @@ This is an MVP prototype, not a production-ready cost advisor. The pricing catal
 
 ### Combined Optimization
 ![Combined Optimization](./screenshots/03-combined-optimization.png)
+
+## Deployment
+Live demo: https://tokenwise-28vn.onrender.com/
+
+## Important limitations
+This is an MVP prototype, not a production-ready cost advisor. The pricing catalogue and model identifiers need official-source verification; model quality tiers are provisional; AI natural-language intake, server-side storage, email delivery, rate limiting, public shareable reports, dynamic Open Graph images, and customer interviews are not implemented. Savings are estimates, not guarantees.
