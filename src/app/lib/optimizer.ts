@@ -52,6 +52,9 @@ const modelTiers: Record<string, ModelTier> = {
   "Mistral Large 4": "frontier",
   "Mistral Small 4": "mid",
   "Ministral 3 (3B)": "small",
+  "DeepSeek V4.1 Flash": "small",
+  "DeepSeek V4 Pro": "frontier",
+  "GPT-OSS 120B (Groq)": "frontier",
 };
 
 function getTokenPricing(model: ModelPricing) {
